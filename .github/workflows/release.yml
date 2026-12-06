@@ -1,9 +1,12 @@
-# Al publicar una etiqueta vX.Y.Z se compila BotSC.exe en Windows y se adjunta a la Release.
+# Al publicar una Release (o una etiqueta) vX.Y.Z se compila BotSC.exe en Windows y se adjunta a la Release.
 name: Release BotSC.exe
 
 on:
   push:
     tags: ["v*"]
+  release:
+    types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: write
