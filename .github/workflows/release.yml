@@ -23,7 +23,9 @@ jobs:
         id: ver
         shell: python
         run: |
-          import os, changelog
+          import os, sys
+          sys.path.insert(0, os.getcwd())
+          import changelog
           ver = changelog.VERSION
           if os.environ["GITHUB_REF_TYPE"] == "tag":
               tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
