@@ -1,0 +1,39 @@
+# Al publicar una etiqueta vX.Y.Z se compila BotSC.exe en Windows y se adjunta a la Release.
+name: Release BotSC.exe
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comprobar que la etiqueta coincide con changelog.py
+        shell: python
+        run: |
+          import re, os
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          ver = re.search(r'VERSION = "([^"]+)"', open("changelog.py", encoding="utf-8").read()).group(1)
+          assert tag == ver, f"La etiqueta v{tag} no coincide con VERSION={ver} de changelog.py"
+      - name: Compilar
+        run: python compilar.py --dist dist
+      - name: Notas de la versión
+        shell: python
+        run: |
+          import changelog
+          ver = changelog.VERSION
+          entry = next(c for c in changelog.CHANGELOG if c[0] == ver)
+          open("notas.md", "w", encoding="utf-8").write("\n".join(f"- {x}" for x in entry[2]) + "\n")
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/BotSC.exe
+          body_path: notas.md
+          name: BotSC v${{ github.ref_name }}

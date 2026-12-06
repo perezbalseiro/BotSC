@@ -1,0 +1,15 @@
+# Datos y secretos locales: NUNCA subir
+.env
+*.sqlite3
+*.log
+*.log.*
+.identidad.json
+.avatar_hash
+bot.pid
+BotSC.new.exe
+# Compilación
+__pycache__/
+build/
+dist/
+*.spec
+*.exe
