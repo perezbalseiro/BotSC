@@ -55,8 +55,8 @@ Con Python 3.10+:
 
 ## Publicar una versión nueva
 1. Añade los cambios al principio de `changelog.py` y sube `VERSION` (mayor = cambio grande de uso o instalación, menor = función nueva, parche = corrección).
-2. Sube los cambios y crea la etiqueta: `git tag v2.4.0 && git push origin v2.4.0`.
-3. GitHub Actions compila `BotSC.exe` en Windows y crea la Release con las notas del changelog. Los BotSC instalados la detectan al abrirse.
+2. Sube los cambios a `main`.
+3. En GitHub, pestaña **Actions → Release BotSC.exe → Run workflow** (o sube una etiqueta `vX.Y.Z`). GitHub compila `BotSC.exe` en Windows y crea la Release con las notas del changelog. Los BotSC instalados la detectan al abrirse.
 
 ## Archivos del código
 - `botsc.py` punto de entrada (sin argumentos abre el panel; con `--bot` ejecuta el bot)
